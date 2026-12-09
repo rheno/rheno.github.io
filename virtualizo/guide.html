@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to use Virtualizo</title>
+  <meta name="description" content="A short guide to virtual machines, containers and snapshots in Virtualizo.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="brand">
+    <img src="icon.png" alt="Virtualizo app icon">
+    <div>
+      <div class="name">Virtualizo</div>
+      <div class="tag">How to use</div>
+    </div>
+  </header>
+  <div class="card">
+    <h1>How to use Virtualizo</h1>
+    <p>This is the quick start. <a href="features.html">All features with screenshots and steps</a> has the rest.</p>
+
+    <h2>Create a virtual machine</h2>
+    <ol>
+      <li>Click <strong>New Virtual Machine</strong> (<kbd>⌘N</kbd>).</li>
+      <li>Pick an operating system. For Ubuntu, Debian, Fedora, Rocky Linux and FreeBSD, Virtualizo downloads the
+        newest installer from the publisher and checks its SHA-256 checksum. macOS downloads the latest supported
+        restore image from Apple. For Windows 11, choose a Windows 11 ARM64 ISO you downloaded from Microsoft.</li>
+      <li>Review the name, processors, memory and disk size, then create the machine. It starts and boots the installer.</li>
+      <li>Install the system as you would on a real computer. Afterwards, turn off <strong>Attach at boot</strong> under <strong>Installer media</strong>
+        in the machine's settings if it boots the installer again.</li>
+    </ol>
+
+    <h2>Run and control a machine</h2>
+    <p>Select a machine in the <strong>Library</strong> to start, pause, resume, suspend, shut down or force stop it.
+      <strong>Open Console</strong> shows its screen in a separate window, where keyboard shortcuts go to the guest.
+      Press <kbd>⌃⌘F</kbd> for full screen: the toolbar hides so the guest screen fills the display.</p>
+
+    <h2>Change settings</h2>
+    <p>With the machine stopped, open its settings to change processors and memory, add or grow disks, choose the
+      network (NAT, host-only or bridged), set the display size, and share folders from your Mac.</p>
+
+    <h2>Export and import</h2>
+    <p>Use <strong>Export…</strong> in a stopped machine's <strong>More</strong> menu to save it as one
+      <code>.vmarchive</code> file. <strong>File ▸ Import Machine…</strong> (<kbd>⇧⌘I</kbd>) adds it back, on this
+      Mac or another one.</p>
+
+    <h2>Containers (Premium)</h2>
+    <ol>
+      <li>Open <strong>Images</strong> and pull an image by name, for example <code>nginx</code> or
+        <code>ghcr.io/owner/image</code>.</li>
+      <li>Open <strong>Containers</strong> and create a container from it. Set the command, processors, memory,
+        environment variables, published ports and folders to mount.</li>
+      <li>Each container runs in its own lightweight VM with its own IP address. View its logs or run a command in it.</li>
+    </ol>
+    <p>On first use Virtualizo prepares a Linux kernel and the container system, which takes a moment.</p>
+
+    <h2>Snapshots (Premium)</h2>
+    <p>A snapshot saves a machine's disks and settings, and optionally its running state, so you can go back
+      to that point later. Snapshots use APFS clones, so they take little space until the disk changes.</p>
+
+    <h2>Virtualizo Premium</h2>
+    <p>Virtual machines are free. One in-app purchase unlocks Containers, Images and Snapshots for good, on every
+      Mac signed in to the same Apple Account. Use <strong>Restore Purchases</strong> on a new Mac.</p>
+
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+
+  <footer>&copy; 2026 Rheno</footer>
+</main>
+</body>
+</html>

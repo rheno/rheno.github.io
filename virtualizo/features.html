@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtualizo Features</title>
+  <meta name="description" content="Every Virtualizo feature with screenshots and step-by-step instructions.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wide">
+  <header class="brand">
+    <img src="icon.png" alt="Virtualizo app icon">
+    <div>
+      <div class="name">Virtualizo</div>
+      <div class="tag">Features &amp; Steps</div>
+    </div>
+  </header>
+
+  <div class="card">
+    <h1>Every feature, step by step</h1>
+    <p>Screenshots use the Light appearance. Features marked <span class="badge">Premium</span> need the one-time Virtualizo Premium purchase.</p>
+    <nav class="toc"><a href="#new-vm">Create a VM</a><a href="#windows">Windows 11</a><a href="#run">Run &amp; control</a><a href="#settings">Machine settings</a><a href="#shared-folders">Shared folders</a><a href="#snapshots">Snapshots</a><a href="#export">Export &amp; import</a><a href="#storage-folder">Storage folder</a><a href="#containers">Containers</a><a href="#settings-app">App settings</a><a href="#premium">Premium</a></nav>
+
+    <h2 id="new-vm">Create a virtual machine</h2>
+    <p>Virtualizo can install Ubuntu, macOS, Fedora, Debian, Rocky Linux and FreeBSD for you, or boot Windows 11 ARM64 or any other system from an image you provide.</p>
+<figure><img src="img/library-empty.png" alt="The empty Library: start with New Virtual Machine" loading="lazy"><figcaption>The empty Library: start with New Virtual Machine</figcaption></figure><figure><img src="img/new-vm-catalog.png" alt="Step 1: choose an operating system" loading="lazy"><figcaption>Step 1: choose an operating system</figcaption></figure><figure><img src="img/new-vm-review.png" alt="Step 2: review the name, resources and display before deploying" loading="lazy"><figcaption>Step 2: review the name, resources and display before deploying</figcaption></figure><ol><li>Click <strong>New Virtual Machine</strong> (<kbd>⌘N</kbd>), or the + button in the toolbar.</li><li>Pick an operating system. For the Linux and BSD systems, <strong>Download automatically</strong> fetches the newest installer from the publisher and checks its SHA-256 checksum. macOS downloads Apple’s latest supported restore image.</li><li>For <strong>Windows 11</strong> or <strong>Other</strong>, choose <strong>Use an existing disk image</strong> and pick your ISO or raw image.</li><li>Click <strong>Continue</strong>. Review the name, processors, memory, disk size and display size. Ubuntu Server also offers an unattended install (user name, SSH key, network) through cloud-init.</li><li>Click <strong>Deploy</strong>. Virtualizo downloads and verifies the installer, creates the machine and starts it. When it finishes, click <strong>Open in Library</strong>.</li><li>If a download fails or a checksum doesn’t match, deployment stops and nothing is left behind.</li></ol>
+
+    <h2 id="windows">Windows 11 on Apple silicon</h2>
+    <p>Windows machines run on Virtualizo’s own Hypervisor.framework engine, with UEFI firmware, Secure Boot and a TPM 2.0, so Windows Setup installs normally.</p>
+<figure><img src="img/new-vm-windows-review.png" alt="Windows machines get an NVMe disk and a choice of firmware screen size" loading="lazy"><figcaption>Windows machines get an NVMe disk and a choice of firmware screen size</figcaption></figure><figure><img src="img/windows-running.png" alt="The Windows engine running its firmware" loading="lazy"><figcaption>The Windows engine running its firmware</figcaption></figure><ol><li>In <strong>New Virtual Machine</strong>, choose <strong>Windows 11</strong> and pick your Windows 11 ARM64 ISO.</li><li>On the review page, choose the screen size: 1920 × 1200, 2560 × 1080 or 800 × 600.</li><li>Deploy, start the machine and follow Windows Setup in the console.</li><li>In the machine’s <strong>Settings ▸ Display</strong>, turn on <strong>Virtio GPU</strong> for a display that follows the console window. <strong>Live resize</strong> (experimental) lets Windows change its size while it runs.</li><li>In the console, use <strong>Paste as Keystrokes</strong> (console toolbar or the Machine menu) to type your Mac’s clipboard into Windows, for example in Setup.</li><li>Press <kbd>⌃⌘F</kbd> for full screen: the toolbar hides and the Windows screen fills the display.</li></ol>
+
+    <h2 id="run">Start, pause, suspend and stop</h2>
+    <p>Everything about a running machine is on its page in the Library.</p>
+<figure><img src="img/machine-running.png" alt="A running machine: its display, resources and details" loading="lazy"><figcaption>A running machine: its display, resources and details</figcaption></figure><figure><img src="img/machine-console.png" alt="Open Console shows the display in its own window" loading="lazy"><figcaption>Open Console shows the display in its own window</figcaption></figure><ol><li>Select a machine and click <strong>Start</strong> in the toolbar. Its display appears in the Library.</li><li><strong>Pause</strong> freezes it and <strong>Resume</strong> continues. <strong>Suspend</strong> saves its state to disk, and <strong>Resume</strong> picks up exactly where it left off, even after you quit the app.</li><li><strong>Shut Down</strong> sends the power button to the guest. If the guest ignores it, use <strong>Force Stop</strong> in the <strong>More</strong> menu.</li><li>Click <strong>Open Console</strong> to move the display to its own window. System keys, such as ⌘W, go to the guest there.</li><li>Use <strong>Running</strong>, <strong>Suspended</strong> and <strong>Stopped</strong> in the sidebar to filter the list, and the search field to find a machine by name.</li></ol>
+
+    <h2 id="settings">Change a machine’s settings</h2>
+    <p>Click <strong>Settings</strong> on a machine’s page. Changes are applied with <strong>Apply</strong> and take effect the next time the machine starts.</p>
+<figure><img src="img/machine-settings-cpu.png" alt="CPU & Memory, including the memory balloon" loading="lazy"><figcaption>CPU & Memory, including the memory balloon</figcaption></figure><figure><img src="img/machine-settings-storage.png" alt="Storage: disks, formats, interfaces and cache modes" loading="lazy"><figcaption>Storage: disks, formats, interfaces and cache modes</figcaption></figure><figure><img src="img/machine-settings-network.png" alt="Network: NAT, Bridged or Host-only, MAC address and IPv4" loading="lazy"><figcaption>Network: NAT, Bridged or Host-only, MAC address and IPv4</figcaption></figure><figure><img src="img/machine-settings-display.png" alt="Display: screen size and, for Windows, the Virtio GPU" loading="lazy"><figcaption>Display: screen size and, for Windows, the Virtio GPU</figcaption></figure><figure><img src="img/machine-settings-boot.png" alt="Boot & Startup: installer media and saved state" loading="lazy"><figcaption>Boot & Startup: installer media and saved state</figcaption></figure><ol><li>Open <strong>Settings</strong> on the machine and choose a section on the left: General, CPU &amp; Memory, Storage, Network, Display, Shared Folders, Boot &amp; Startup or Snapshots.</li><li><strong>CPU &amp; Memory</strong>: set the number of cores and the memory, and keep the balloon device on to give memory back to the Mac.</li><li><strong>Storage</strong>: add disks, grow a disk, and choose Raw or ASIF format, VirtIO, NVMe or USB, and the cache and sync modes.</li><li><strong>Network</strong>: attach to NAT, Bridged or Host-only, change the MAC address, and set a static IPv4 address and DNS.</li><li><strong>Boot &amp; Startup</strong>: after installing the system, turn off <strong>Attach at boot</strong> under <strong>Installer media</strong> so the installer isn’t attached again.</li><li>Click <strong>Apply</strong> to save, or <strong>Revert</strong> to discard.</li></ol>
+
+    <h2 id="shared-folders">Share folders with a machine</h2>
+    <p>Folders from your Mac appear inside the guest using virtio-fs.</p>
+<figure><img src="img/machine-settings-shared-folders.png" alt="Shared Folders in a machine’s settings" loading="lazy"><figcaption>Shared Folders in a machine’s settings</figcaption></figure><ol><li>Open the machine’s <strong>Settings ▸ Shared Folders</strong>.</li><li>Click <strong>Add Folder…</strong> and choose a folder on your Mac. Choose read-only if the guest shouldn’t change it. Click <strong>Apply</strong>.</li><li>Start the machine. In Linux, mount all shares with <code>sudo mount -t virtiofs virtualizo /mnt/shared</code>; each folder appears inside by its name. macOS guests mount them automatically.</li><li>A machine you import from someone else asks for your approval before it can share any folder.</li></ol>
+
+    <h2 id="snapshots">Snapshots<span class="badge">Premium</span></h2>
+    <p>A snapshot saves a machine so you can come back to it. Snapshots use APFS clones, so they take almost no space until the disk changes.</p>
+<figure><img src="img/snapshot-take.png" alt="Take a snapshot of a stopped or running machine" loading="lazy"><figcaption>Take a snapshot of a stopped or running machine</figcaption></figure><figure><img src="img/snapshots-list.png" alt="The Snapshots screen: restore, rename or delete" loading="lazy"><figcaption>The Snapshots screen: restore, rename or delete</figcaption></figure><ol><li>Select a machine and press <kbd>⇧⌘S</kbd>, or open <strong>Snapshots</strong> in the sidebar and click <strong>Take Snapshot…</strong>.</li><li>Name it. For a running machine, leave <strong>Include running state</strong> on to save memory and devices too, so restoring resumes exactly where you left off.</li><li>Open <strong>Snapshots</strong> in the sidebar to see them. Select one and choose <strong>Restore…</strong>, <strong>Rename…</strong> or <strong>Delete…</strong>.</li><li>Turn on <strong>Snapshot automatically before each start</strong> for a safety net. The last five automatic snapshots are kept.</li><li>A running-state snapshot only restores on the same Mac model and macOS build.</li></ol>
+
+    <h2 id="export">Export and import a machine</h2>
+    <p>Move a machine to another Mac, or keep a copy, as a single file.</p>
+<ol><li>Shut the machine down. Open <strong>More ▸ Export…</strong> (or <strong>Machine ▸ Export Machine…</strong>) and choose where to save the <code>.vmarchive</code> file. A running machine can’t be exported.</li><li>On the other Mac choose <strong>File ▸ Import Machine…</strong> (<kbd>⇧⌘I</kbd>) and pick the file.</li><li>The import is added as a new machine with its own identity. Snapshots and the serial log stay behind.</li></ol>
+
+    <h2 id="storage-folder">Choose where machines are stored</h2>
+    <p>Machines live in the app’s own folder by default. You can keep them on another drive.</p>
+<figure><img src="img/settings-storage.png" alt="Settings ▸ Storage" loading="lazy"><figcaption>Settings ▸ Storage</figcaption></figure><ol><li>Open <strong>Virtualizo ▸ Settings</strong> (<kbd>⌘,</kbd>) and choose <strong>Storage</strong>.</li><li>Click <strong>Choose…</strong> and pick a folder. Virtualizo remembers it across launches.</li><li>Click <strong>Use Default</strong> to go back.</li></ol>
+
+    <h2 id="containers">Linux containers<span class="badge">Premium</span></h2>
+    <p>Pull images from any registry and run each container in its own lightweight VM with its own IP address.</p>
+<figure><img src="img/containers-stopped.png" alt="Containers start with the container system" loading="lazy"><figcaption>Containers start with the container system</figcaption></figure><figure><img src="img/containers-run.png" alt="Run Container: image, name, command, resources, ports and mounts" loading="lazy"><figcaption>Run Container: image, name, command, resources, ports and mounts</figcaption></figure><figure><img src="img/images.png" alt="Images: pull from any OCI registry" loading="lazy"><figcaption>Images: pull from any OCI registry</figcaption></figure><figure><img src="img/containers-kernel.png" alt="Use the default Linux kernel or choose your own" loading="lazy"><figcaption>Use the default Linux kernel or choose your own</figcaption></figure><ol><li>Open <strong>Containers</strong> in the sidebar and click <strong>Start System</strong>. The first time, Virtualizo downloads a Linux kernel (checked against a pinned SHA-256) and the container init image.</li><li>Open <strong>Images</strong>, type an image name such as <code>docker.io/library/nginx:alpine</code> and click <strong>Pull Image</strong>.</li><li>Click <strong>Run Container</strong> (<kbd>⇧⌘N</kbd>). Choose the image, a name, an optional command, processors and memory. Add environment variables, published ports and folders to mount.</li><li>Click <strong>Run</strong>. The container appears with its IP address. Published ports are reachable at <code>127.0.0.1</code>.</li><li>View its logs, run a command inside it, or stop and remove it. amd64 images run through Rosetta when it is installed.</li><li>To use your own Linux kernel, open <strong>More ▸ Kernel…</strong> and choose a kernel file.</li></ol>
+
+    <h2 id="settings-app">App settings and clearing space</h2>
+    <p></p>
+<figure class="narrow"><img src="img/settings-appearance.png" alt="Appearance: System, Light or Dark" loading="lazy"><figcaption>Appearance: System, Light or Dark</figcaption></figure><figure><img src="img/settings-hypervisor.png" alt="Hypervisor: your Mac’s capabilities and a micro-VM demo" loading="lazy"><figcaption>Hypervisor: your Mac’s capabilities and a micro-VM demo</figcaption></figure><figure><img src="img/clear-cache.png" alt="Clear Cache lists every cache and its size" loading="lazy"><figcaption>Clear Cache lists every cache and its size</figcaption></figure><ol><li><strong>Appearance</strong>: open <strong>Settings</strong> (<kbd>⌘,</kbd>) and choose System, Light or Dark.</li><li><strong>Hypervisor</strong>: shows what Hypervisor.framework offers on your Mac (maximum vCPUs, address size, feature registers). <strong>Run</strong> starts a tiny hand-built VM that computes a Fibonacci number over a hypercall and prints a banner through an emulated serial port.</li><li><strong>Clear Cache…</strong> (in the Virtualizo menu) lists downloaded installers, the container kernel, unused images, unpacked image snapshots, stopped containers’ disks and orphaned layers, each with its size, so you can free the space.</li></ol>
+
+    <h2 id="premium">Virtualizo Premium</h2>
+    <p>Virtual machines, Windows, shared folders, export and import, and the Hypervisor screen are free. One in-app purchase unlocks <strong>Containers, Images and Snapshots</strong> permanently.</p>
+<figure class="narrow"><img src="img/premium-locked-sidebar.png" alt="A crown marks what Premium unlocks" loading="lazy"><figcaption>A crown marks what Premium unlocks</figcaption></figure><ol><li>Click a locked item (Snapshots, Containers or Images) and choose <strong>Unlock Premium…</strong>.</li><li>Complete the purchase with your Apple Account. It follows your Apple Account to every Mac you use.</li><li>On a new Mac, or after reinstalling, click <strong>Restore Purchases</strong> on the Premium screen.</li></ol>
+
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="guide.html">Quick start</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+
+  <footer>&copy; 2026 Rheno</footer>
+</main>
+</body>
+</html>
